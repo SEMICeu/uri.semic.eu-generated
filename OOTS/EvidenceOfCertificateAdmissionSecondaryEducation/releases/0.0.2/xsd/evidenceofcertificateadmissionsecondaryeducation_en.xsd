@@ -9,6 +9,7 @@
   <xs:element name="Text" type="TextType"/>
   <xs:element name="Literal" type="LiteralType"/>
   <xs:element name="Code" type="CodeType"/>
+  <xs:element name="Identifier" type="IdentifierType"/>
   <xs:element name="LegalEntity" type="LegalEntityType"/>
   <xs:element name="Person" type="PersonType"/>
   <xs:element name="Instant" type="InstantType"/>
@@ -152,6 +153,30 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="IdentifierType">
+    <xs:sequence>
+      <xs:element name="dateIssued" type="xs:date" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">Date of formal issuance of the identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="notation" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">A string of characters to uniquely identify a concept.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="schemaAgency" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The name of the agency that issued the identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="IdentifierRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Identifier ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="LegalEntityType">
     <xs:sequence>
       <xs:element name="creator" ref="AdmissionType" maxOccurs="unbounded" minOccurs="0">
@@ -183,9 +208,19 @@
           <xs:documentation xml:lang="en">The name(s) that identify the Person within a family with a common surname.</xs:documentation>
         </xs:annotation>
       </xs:element>
+      <xs:element name="hasAdmission" ref="AdmissionType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The admission event of a person to a secondary education.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
       <xs:element name="hasAttributeSet" ref="AttributeSetType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">Relates a concept to the AttributeSet that provides its additional descriptive information.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="identifier" ref="IdentifierType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The unambiguous structured reference to the Person.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>

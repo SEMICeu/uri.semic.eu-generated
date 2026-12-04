@@ -9,6 +9,7 @@
   <xs:element name="OotsEvidence" type="OotsEvidenceType"/>
   <xs:element name="Text" type="TextType"/>
   <xs:element name="Code" type="CodeType"/>
+  <xs:element name="Identifier" type="IdentifierType"/>
   <xs:element name="Person" type="PersonType"/>
   <xs:simpleType name="Literal">
     <xs:restriction base="xs:string"/>
@@ -149,6 +150,30 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="IdentifierType">
+    <xs:sequence>
+      <xs:element name="dateIssued" type="xs:date" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">Date of formal issuance of the identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="notation" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">A string of characters to uniquely identify a concept.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="schemaAgency" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The name of the agency that issued the identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="IdentifierRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Identifier ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="PersonType">
     <xs:sequence>
       <xs:element name="familyName" type="xs:string" maxOccurs="1" minOccurs="0">
@@ -164,6 +189,11 @@
       <xs:element name="hasAttributeSet" ref="AttributeSetType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">Relates a concept to the AttributeSet that provides its additional descriptive information.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="identier" ref="IdentifierType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The unambiguous structured reference to the Person.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
