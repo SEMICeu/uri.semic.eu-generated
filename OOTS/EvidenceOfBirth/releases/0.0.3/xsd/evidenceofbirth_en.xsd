@@ -7,8 +7,10 @@
   <xs:element name="Birth" type="BirthType"/>
   <xs:element name="EvidenceOfBirth" type="EvidenceOfBirthType"/>
   <xs:element name="OotsEvidence" type="OotsEvidenceType"/>
+  <xs:element name="String" type="StringType"/>
   <xs:element name="Location" type="LocationType"/>
   <xs:element name="Text" type="TextType"/>
+  <xs:element name="DataType" type="DataTypeType"/>
   <xs:element name="Literal" type="LiteralType"/>
   <xs:element name="Date" type="DateType"/>
   <xs:element name="Code" type="CodeType"/>
@@ -49,7 +51,28 @@
     </xs:attribute>
   </xs:complexType>
   <xs:complexType name="AttributeType">
-    <xs:sequence/>
+    <xs:sequence>
+      <xs:element name="language" type="ConceptType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The language of the value of the attribute.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="name" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The name of the attribute.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="type" ref="DataTypeType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The type of an attribute.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="value" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The value of the attribute.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
     <xs:attribute name="AttributeRef" type="xs:IDREF">
       <xs:annotation>
         <xs:documentation xml:lang="en">Reference to Attribute ID</xs:documentation>
@@ -132,6 +155,14 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="StringType">
+    <xs:sequence/>
+    <xs:attribute name="StringRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to String ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="LocationType">
     <xs:sequence>
       <xs:element name="geographicName" type="xs:string" maxOccurs="1" minOccurs="0">
@@ -151,6 +182,14 @@
     <xs:attribute name="TextRef" type="xs:IDREF">
       <xs:annotation>
         <xs:documentation xml:lang="en">Reference to Text ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="DataTypeType">
+    <xs:sequence/>
+    <xs:attribute name="DataTypeRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to DataType ID</xs:documentation>
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>

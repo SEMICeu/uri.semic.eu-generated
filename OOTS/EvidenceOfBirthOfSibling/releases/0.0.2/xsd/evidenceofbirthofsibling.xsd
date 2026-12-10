@@ -7,11 +7,12 @@
   <xs:element name="Birth" type="BirthType"/>
   <xs:element name="EvidenceOfBirthOfSibling" type="EvidenceOfBirthOfSiblingType"/>
   <xs:element name="OotsEvidence" type="OotsEvidenceType"/>
+  <xs:element name="String" type="StringType"/>
   <xs:element name="Location" type="LocationType"/>
   <xs:element name="Text" type="TextType"/>
+  <xs:element name="Datatype" type="DatatypeType"/>
   <xs:element name="Literal" type="LiteralType"/>
   <xs:element name="Date" type="DateType"/>
-  <xs:element name="Time" type="TimeType"/>
   <xs:element name="Code" type="CodeType"/>
   <xs:element name="Identifier" type="IdentifierType"/>
   <xs:element name="Person" type="PersonType"/>
@@ -51,39 +52,24 @@
   </xs:complexType>
   <xs:complexType name="AttributeType">
     <xs:sequence>
-      <xs:element name="acquisitionMode" type="ConceptType" maxOccurs="1" minOccurs="0">
+      <xs:element name="language" type="ConceptType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
-          <xs:documentation xml:lang="en">How the person obtained nationality</xs:documentation>
+          <xs:documentation xml:lang="en">The language of the value of the attribute.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="assessmentAuthority" type="xs:string" maxOccurs="1" minOccurs="0">
+      <xs:element name="name" type="xs:string" maxOccurs="1" minOccurs="0">
         <xs:annotation>
-          <xs:documentation xml:lang="en">The recognised organisation, department, or unit that conducted the assessment. </xs:documentation>
+          <xs:documentation xml:lang="en">The name of the attribute.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="assessmentDate" type="xs:date" maxOccurs="1" minOccurs="0">
+      <xs:element name="type" ref="DatatypeType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
-          <xs:documentation xml:lang="en">The date that the assessment was conducted.</xs:documentation>
+          <xs:documentation xml:lang="en">The type of an attribute.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="citizenshipStatus" type="ConceptType" maxOccurs="1" minOccurs="0">
+      <xs:element name="value" type="xs:string" maxOccurs="1" minOccurs="0">
         <xs:annotation>
-          <xs:documentation xml:lang="en">The status of citizenship of the subject</xs:documentation>
-        </xs:annotation>
-      </xs:element>
-      <xs:element name="familyNameAtBirth" type="xs:string" maxOccurs="1" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="en">The hereditary surname of a family, holding at the birth of the person</xs:documentation>
-        </xs:annotation>
-      </xs:element>
-      <xs:element name="issuingAuthority" type="xs:string" maxOccurs="1" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="en">The recognised organisation, department, or unit that issued the evidence document. </xs:documentation>
-        </xs:annotation>
-      </xs:element>
-      <xs:element name="issuingDate" type="xs:date" maxOccurs="1" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="en">Date of issuing something document, such as a certificate or a proof of something.</xs:documentation>
+          <xs:documentation xml:lang="en">The value of the attribute.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
@@ -109,11 +95,6 @@
   </xs:complexType>
   <xs:complexType name="BirthType">
     <xs:sequence>
-      <xs:element name="assignedSex" type="ConceptType" maxOccurs="1" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="en">Biological sex assigned to the person at birth</xs:documentation>
-        </xs:annotation>
-      </xs:element>
       <xs:element name="countryOfBirth" ref="LocationType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">The country in which the Person was born.</xs:documentation>
@@ -124,24 +105,14 @@
           <xs:documentation xml:lang="en">Relates a concept to the AttributeSet that provides its additional descriptive information.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="onDate" type="http://data.europa.eu/m8g/GenericDate" maxOccurs="1" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="en">The point in time when the event happened, assumed to be recorded as a data and time </xs:documentation>
-        </xs:annotation>
-      </xs:element>
       <xs:element name="placeOfBirth" ref="LocationType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">The Location where the Person was born.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="provinceOfBirth" ref="LocationType" maxOccurs="1" minOccurs="0">
+      <xs:element name="sex" type="ConceptType" maxOccurs="1" minOccurs="0">
         <xs:annotation>
-          <xs:documentation xml:lang="en">The province in which the person was born.</xs:documentation>
-        </xs:annotation>
-      </xs:element>
-      <xs:element name="timeOfBirth" type="xs:time" maxOccurs="1" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="en">Time that the person was born.</xs:documentation>
+          <xs:documentation xml:lang="en">The organism's biological sex.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
@@ -184,6 +155,14 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="StringType">
+    <xs:sequence/>
+    <xs:attribute name="StringRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to String ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="LocationType">
     <xs:sequence>
       <xs:element name="geographicName" type="ConceptType" maxOccurs="1" minOccurs="0">
@@ -206,6 +185,14 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="DatatypeType">
+    <xs:sequence/>
+    <xs:attribute name="DatatypeRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Datatype ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="LiteralType">
     <xs:sequence/>
     <xs:attribute name="LiteralRef" type="xs:IDREF">
@@ -219,14 +206,6 @@
     <xs:attribute name="DateRef" type="xs:IDREF">
       <xs:annotation>
         <xs:documentation xml:lang="en">Reference to Date ID</xs:documentation>
-      </xs:annotation>
-    </xs:attribute>
-  </xs:complexType>
-  <xs:complexType name="TimeType">
-    <xs:sequence/>
-    <xs:attribute name="TimeRef" type="xs:IDREF">
-      <xs:annotation>
-        <xs:documentation xml:lang="en">Reference to Time ID</xs:documentation>
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
