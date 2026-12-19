@@ -3,15 +3,20 @@
   <xs:element name="Evidence" type="EvidenceType"/>
   <xs:element name="Attribute" type="AttributeType"/>
   <xs:element name="AttributeSet" type="AttributeSetType"/>
+  <xs:element name="Deficiency" type="DeficiencyType"/>
   <xs:element name="EvidenceOfRoadworthiness" type="EvidenceOfRoadworthinessType"/>
   <xs:element name="OotsEvidence" type="OotsEvidenceType"/>
   <xs:element name="Text" type="TextType"/>
   <xs:element name="DataType" type="DataTypeType"/>
+  <xs:element name="Literal" type="LiteralType"/>
+  <xs:element name="Date" type="DateType"/>
   <xs:element name="DateTime" type="DateTimeType"/>
   <xs:element name="NonNegativeInteger" type="NonNegativeIntegerType"/>
   <xs:element name="String" type="StringType"/>
   <xs:element name="Code" type="CodeType"/>
+  <xs:element name="Identifier" type="IdentifierType"/>
   <xs:element name="LegalEntity" type="LegalEntityType"/>
+  <xs:element name="Person" type="PersonType"/>
   <xs:element name="Check" type="CheckType"/>
   <xs:element name="RoadVehicle" type="RoadVehicleType"/>
   <xs:simpleType name="Literal">
@@ -83,6 +88,25 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="DeficiencyType">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">A textual description of the deficiency.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="levelOfSeverity" type="ConceptType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The level of severity of the deficiency.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="DeficiencyRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Deficiency ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="EvidenceOfRoadworthinessType">
     <xs:sequence>
       <xs:element name="isAbout" ref="RoadVehicleType" maxOccurs="1" minOccurs="1">
@@ -132,6 +156,22 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="LiteralType">
+    <xs:sequence/>
+    <xs:attribute name="LiteralRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Literal ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="DateType">
+    <xs:sequence/>
+    <xs:attribute name="DateRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Date ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="DateTimeType">
     <xs:sequence/>
     <xs:attribute name="DateTimeRef" type="xs:IDREF">
@@ -164,6 +204,30 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="IdentifierType">
+    <xs:sequence>
+      <xs:element name="dateIssued" type="xs:date" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">Date of formal issuance of the identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="notation" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">A string of characters to uniquely identify a concept.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="schemaAgency" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The name of the agency that issued the identifier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="IdentifierRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Identifier ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="LegalEntityType">
     <xs:sequence>
       <xs:element name="legalName" type="xs:string" maxOccurs="unbounded" minOccurs="0">
@@ -175,6 +239,30 @@
     <xs:attribute name="LegalEntityRef" type="xs:IDREF">
       <xs:annotation>
         <xs:documentation xml:lang="en">Reference to LegalEntity ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="PersonType">
+    <xs:sequence>
+      <xs:element name="familyName" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The hereditary surname of a family.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="givenName" type="xs:string" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The name(s) that identify the Person within a family with a common surname.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="identifier" ref="IdentifierType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The unambiguous structured reference to the Person.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="PersonRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to Person ID</xs:documentation>
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
@@ -195,6 +283,16 @@
           <xs:documentation xml:lang="en">Relates a concept to the AttributeSet that provides its additional descriptive information.</xs:documentation>
         </xs:annotation>
       </xs:element>
+      <xs:element name="hasDeficiency" ref="DeficiencyType" maxOccurs="unbounded" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">A deficiency identified during the check.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="inspector" ref="PersonType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The person responsible for the roadworthiness test.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
       <xs:element name="odometerReadingAtTheTimeOfTheCheck" type="xs:nonNegativeInteger" maxOccurs="1" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">The total distance travelled by the particular vehicle since its initial production, as read from its odometer at the time of the check.</xs:documentation>
@@ -208,6 +306,11 @@
       <xs:element name="publisher" ref="LegalEntityType" maxOccurs="unbounded" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">The entity responsible for making the item available.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="resultOfRoadworthinessTest" type="ConceptType" maxOccurs="1" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation xml:lang="en">The result of the roadworthiness test.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>

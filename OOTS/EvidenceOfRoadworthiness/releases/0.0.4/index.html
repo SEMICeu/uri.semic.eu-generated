@@ -276,9 +276,12 @@ This specification uses the following prefixes to shorten the URIs for readabili
 			      <a href="#Attribute">Attribute</a> |
 			      <a href="#AttributeSet">Attribute Set</a> |
 			      <a href="#Check">Check</a> |
+			      <a href="#Deficiency">Deficiency</a> |
 			      <a href="#Evidence">Evidence</a> |
+			      <a href="#Identifier">Identifier</a> |
 			      <a href="#LegalEntity">Legal Entity</a> |
 			      <a href="#OOTSEvidence">OOTS Evidence</a> |
+			      <a href="#Person">Person</a> |
 			      <a href="#RoadVehicle">Road Vehicle</a> |
                         </p>
                 
@@ -286,7 +289,7 @@ This specification uses the following prefixes to shorten the URIs for readabili
                         <p>
                             And supported by these datatypes:
                             <br />
-                            | <a href="#Code">Code</a> | <a href="#datatype">data type</a> | <a href="#DateTime">Date Time</a> | <a href="#nonNegativeInteger">non Negative Integer</a> | <a href="#String">String</a> | <a href="#Text">Text</a> |
+                            | <a href="#Code">Code</a> | <a href="#datatype">data type</a> | <a href="#Date">Date</a> | <a href="#DateTime">Date Time</a> | <a href="#Literal">Literal</a> | <a href="#nonNegativeInteger">non Negative Integer</a> | <a href="#String">String</a> | <a href="#Text">Text</a> |
                         </p>
                 
     </div>
@@ -308,6 +311,8 @@ This specification uses the following prefixes to shorten the URIs for readabili
    Main Entities
 </h2>
 The main entities are those that form the core of the Application Profile.
+
+
 
 
 
@@ -489,6 +494,10 @@ The main entities are those that form the core of the Application Profile.
         
     </div>
 </section>
+
+
+
+
 
 
 
@@ -924,9 +933,12 @@ They are included in the Application Profile because they form the range of prop
                             For this entity the following properties are defined: <a href="#Check.dateofexpiryroadworthinesstest">date of expiry roadworthiness test</a>
                             , <a href="#Check.dateofroadworthinesstest">date of roadworthiness test</a>
                             , <a href="#Check.hasattributeset">has attribute set</a>
+                            , <a href="#Check.hasdeficiency">has deficiency</a>
+                            , <a href="#Check.inspector">inspector</a>
                             , <a href="#Check.odometerreadingatthetimeofthecheck">odometer reading at the time of the check</a>
                             , <a href="#Check.placeofroadworthinesstest">place of roadworthiness test</a>
                             , <a href="#Check.publisher">publisher</a>
+                            , <a href="#Check.resultofroadworthinesstest">result of roadworthiness test</a>
                             .
                     </dd>
                 
@@ -1095,6 +1107,92 @@ They are included in the Application Profile because they form the range of prop
                                 </td>
                             </tr>
                         
+                            <tr id="Check.hasdeficiency"
+                                typeof="rdfs:Property"
+                                resource="http://data.europa.eu/p4s/hasDeficiency"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://data.europa.eu/p4s/hasDeficiency"
+                                           data-toggle="tooltip"
+                                           data-content="http://data.europa.eu/p4s/hasDeficiency"
+                                           data-placement="right">
+                                        has deficiency</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Deficiency" data-placement="right">Deficiency</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..*
+                                </td>
+                                <td property="rdfs:comment">
+                                    A deficiency identified during the check.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                            <tr id="Check.inspector"
+                                typeof="rdfs:Property"
+                                resource="http://data.europa.eu/p4s/inspector"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://data.europa.eu/p4s/inspector"
+                                           data-toggle="tooltip"
+                                           data-content="http://data.europa.eu/p4s/inspector"
+                                           data-placement="right">
+                                        inspector</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Person" data-placement="right">Person</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The person responsible for the roadworthiness test.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    Corresponds to the signature or identification of the inspector responsible for the test (Directive 2014/45/EU, Annex II (9)).
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
                             <tr id="Check.odometerreadingatthetimeofthecheck"
                                 typeof="rdfs:Property"
                                 resource="http://data.europa.eu/p4s/odometerReading"
@@ -1224,6 +1322,224 @@ They are included in the Application Profile because they form the range of prop
                                 </td>
                             </tr>
                         
+                            <tr id="Check.resultofroadworthinesstest"
+                                typeof="rdfs:Property"
+                                resource="http://data.europa.eu/p4s/resultRoadworthinessTest"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://data.europa.eu/p4s/resultRoadworthinessTest"
+                                           data-toggle="tooltip"
+                                           data-content="http://data.europa.eu/p4s/resultRoadworthinessTest"
+                                           data-placement="right">
+                                        result of roadworthiness test</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Code" data-placement="right">Code</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The result of the roadworthiness test.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    The recommended values are Passed, Passed after repair and Failed, as used in the EUCARIS PTI data elements (Directive 2014/45/EU, Annex II (7)).
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        
+    </div>
+</section>
+
+
+
+
+
+   
+        <section>
+            <h3 id="Deficiency">
+                <a href="http://data.europa.eu/p4s/Deficiency"
+                   data-toggle="tooltip"
+                   data-content="http://data.europa.eu/p4s/Deficiency"
+                   data-placement="right">Deficiency</a>
+
+            </h3>
+	        <!-- XXX an image in the h3 will break the rendering of the Table Of Contents of Respec -->
+		<!-- outcomment github feedback possibility
+                <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions/new?title=Issue%20for%20Deficiency&body=Explain%20your%20issue"}}>
+                   <img src="html/callout.png" loading="lazy" alt="(create issue)" width="20" height="20"/>
+		</a>
+		-->
+            <dl>
+                <dt>
+                    Definition
+                </dt>
+                <dd>
+                    A defect or non-compliance of the vehicle identified during a roadworthiness test.
+                </dd>
+                
+                
+                    <dt>
+                        Usage Note
+                    </dt>
+                    <dd>
+                        Deficiencies are assessed and categorised as minor, major or dangerous according to Annex I of Directive 2014/45/EU.
+                    </dd>
+                
+                
+                    <dt>
+                        Properties
+                    </dt>
+                    
+                        <dd>
+                            For this entity the following properties are defined: <a href="#Deficiency.description">description</a>
+                            , <a href="#Deficiency.levelofseverity">level of severity</a>
+                            .
+                    </dd>
+                
+            </dl>
+        </div>
+        
+            <div class="u-table-overflow">
+                <table class="data-table simple" id="table-mandatory-classes">
+                    <thead>
+                        <tr class="data-table__header">
+                            <th class="data-table__header-title--sortable" style="width:6%">
+                            </th>
+                            <th class="data-table__header-title--sortable data-table__header-title--sortable-active" style="width:14%">
+                                Property
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:14%">
+                                Range
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:6%">
+                                Card
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:30%">
+                                Definition 
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:30%">
+                                Usage
+                            </th>
+			    <!--
+                            <th class="data-table__header-title--sortable" style="width:3%">
+                                Codelist
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:5%">
+                                DCAT
+                            </th>
+			    -->
+                        </tr>
+                    </thead>
+                    <tbody class="supertype">
+                        
+                            <tr id="Deficiency.description"
+                                typeof="rdfs:Property"
+                                resource="http://purl.org/dc/terms/description"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://purl.org/dc/terms/description"
+                                           data-toggle="tooltip"
+                                           data-content="http://purl.org/dc/terms/description"
+                                           data-placement="right">
+                                        description</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Text" data-placement="right">Text</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    A textual description of the deficiency.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                            <tr id="Deficiency.levelofseverity"
+                                typeof="rdfs:Property"
+                                resource="http://data.europa.eu/p4s/levelOfSeverity"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://data.europa.eu/p4s/levelOfSeverity"
+                                           data-toggle="tooltip"
+                                           data-content="http://data.europa.eu/p4s/levelOfSeverity"
+                                           data-placement="right">
+                                        level of severity</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Code" data-placement="right">Code</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The level of severity of the deficiency.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    The recommended values are minor, major and dangerous, as defined in Annex I of Directive 2014/45/EU.
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
                     </tbody>
                 </table>
             </div>
@@ -1288,6 +1604,225 @@ In some cases, the Output of one service will be Evidence for another service. S
 </section>
 
 
+
+
+
+
+
+   
+        <section>
+            <h3 id="Identifier">
+                <a href="http://www.w3.org/ns/adms#Identifier"
+                   data-toggle="tooltip"
+                   data-content="http://www.w3.org/ns/adms#Identifier"
+                   data-placement="right">Identifier</a>
+
+            </h3>
+	        <!-- XXX an image in the h3 will break the rendering of the Table Of Contents of Respec -->
+		<!-- outcomment github feedback possibility
+                <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions/new?title=Issue%20for%20Identifier&body=Explain%20your%20issue"}}>
+                   <img src="html/callout.png" loading="lazy" alt="(create issue)" width="20" height="20"/>
+		</a>
+		-->
+            <dl>
+                <dt>
+                    Definition
+                </dt>
+                <dd>
+                    A structured reference that identifies an entity.
+                </dd>
+                
+                
+                    <dt>
+                        Usage Note
+                    </dt>
+                    <dd>
+                        The Identifier class is based on the <a href="https://www.gs1.org/standards/edi/gs1-un-cefact-xml/2012">UN/CEFACT</a> class of the same name and is defined under the ADMS namespace.
+                    </dd>
+                
+                
+                    <dt>
+                        Properties
+                    </dt>
+                    
+                        <dd>
+                            For this entity the following properties are defined: <a href="#Identifier.dateissued">date issued</a>
+                            , <a href="#Identifier.notation">notation</a>
+                            , <a href="#Identifier.schemaagency">schema agency</a>
+                            .
+                    </dd>
+                
+            </dl>
+        </div>
+        
+            <div class="u-table-overflow">
+                <table class="data-table simple" id="table-mandatory-classes">
+                    <thead>
+                        <tr class="data-table__header">
+                            <th class="data-table__header-title--sortable" style="width:6%">
+                            </th>
+                            <th class="data-table__header-title--sortable data-table__header-title--sortable-active" style="width:14%">
+                                Property
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:14%">
+                                Range
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:6%">
+                                Card
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:30%">
+                                Definition 
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:30%">
+                                Usage
+                            </th>
+			    <!--
+                            <th class="data-table__header-title--sortable" style="width:3%">
+                                Codelist
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:5%">
+                                DCAT
+                            </th>
+			    -->
+                        </tr>
+                    </thead>
+                    <tbody class="supertype">
+                        
+                            <tr id="Identifier.dateissued"
+                                typeof="rdfs:Property"
+                                resource="http://purl.org/dc/terms/issued"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://purl.org/dc/terms/issued"
+                                           data-toggle="tooltip"
+                                           data-content="http://purl.org/dc/terms/issued"
+                                           data-placement="right">
+                                        date issued</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Date" data-placement="right">Date</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    Date of formal issuance of the identifier.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                            <tr id="Identifier.notation"
+                                typeof="rdfs:Property"
+                                resource="http://www.w3.org/2004/02/skos/core#notation"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://www.w3.org/2004/02/skos/core#notation"
+                                           data-toggle="tooltip"
+                                           data-content="http://www.w3.org/2004/02/skos/core#notation"
+                                           data-placement="right">
+                                        notation</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Literal" data-placement="right">Literal</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    A string of characters to uniquely identify a concept.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                            <tr id="Identifier.schemaagency"
+                                typeof="rdfs:Property"
+                                resource="http://www.w3.org/ns/adms#schemaAgency"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://www.w3.org/ns/adms#schemaAgency"
+                                           data-toggle="tooltip"
+                                           data-content="http://www.w3.org/ns/adms#schemaAgency"
+                                           data-placement="right">
+                                        schema agency</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Literal" data-placement="right">Literal</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The name of the agency that issued the identifier.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    use dct:creator to link to a class describing the agency that manages the identifier scheme or adms:schemaAgency to provide the name as a literal..
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        
+    </div>
+</section>
 
 
 
@@ -1523,6 +2058,218 @@ In some cases, the Output of one service will be Evidence for another service. S
                                 </td>
                                 <td property="rdfs:comment">
                                     Relates a concept to the AttributeSet that provides its additional descriptive information.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        
+    </div>
+</section>
+
+
+
+
+
+   
+        <section>
+            <h3 id="Person">
+                <a href="http://www.w3.org/ns/person#Person"
+                   data-toggle="tooltip"
+                   data-content="http://www.w3.org/ns/person#Person"
+                   data-placement="right">Person</a>
+
+            </h3>
+	        <!-- XXX an image in the h3 will break the rendering of the Table Of Contents of Respec -->
+		<!-- outcomment github feedback possibility
+                <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions/new?title=Issue%20for%20Person&body=Explain%20your%20issue"}}>
+                   <img src="html/callout.png" loading="lazy" alt="(create issue)" width="20" height="20"/>
+		</a>
+		-->
+            <dl>
+                <dt>
+                    Definition
+                </dt>
+                <dd>
+                    An individual human being who may be dead or alive, but not imaginary.
+                </dd>
+                
+                
+                
+                    <dt>
+                        Properties
+                    </dt>
+                    
+                        <dd>
+                            For this entity the following properties are defined: <a href="#Person.familyname">family name</a>
+                            , <a href="#Person.givenname">given name</a>
+                            , <a href="#Person.identifier">identifier</a>
+                            .
+                    </dd>
+                
+            </dl>
+        </div>
+        
+            <div class="u-table-overflow">
+                <table class="data-table simple" id="table-mandatory-classes">
+                    <thead>
+                        <tr class="data-table__header">
+                            <th class="data-table__header-title--sortable" style="width:6%">
+                            </th>
+                            <th class="data-table__header-title--sortable data-table__header-title--sortable-active" style="width:14%">
+                                Property
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:14%">
+                                Range
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:6%">
+                                Card
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:30%">
+                                Definition 
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:30%">
+                                Usage
+                            </th>
+			    <!--
+                            <th class="data-table__header-title--sortable" style="width:3%">
+                                Codelist
+                            </th>
+                            <th class="data-table__header-title--sortable" style="width:5%">
+                                DCAT
+                            </th>
+			    -->
+                        </tr>
+                    </thead>
+                    <tbody class="supertype">
+                        
+                            <tr id="Person.familyname"
+                                typeof="rdfs:Property"
+                                resource="http://xmlns.com/foaf/0.1/familyName"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://xmlns.com/foaf/0.1/familyName"
+                                           data-toggle="tooltip"
+                                           data-content="http://xmlns.com/foaf/0.1/familyName"
+                                           data-placement="right">
+                                        family name</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Text" data-placement="right">Text</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The hereditary surname of a family.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                            <tr id="Person.givenname"
+                                typeof="rdfs:Property"
+                                resource="http://xmlns.com/foaf/0.1/givenName"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://xmlns.com/foaf/0.1/givenName"
+                                           data-toggle="tooltip"
+                                           data-content="http://xmlns.com/foaf/0.1/givenName"
+                                           data-placement="right">
+                                        given name</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Text" data-placement="right">Text</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The name(s) that identify the Person within a family with a common surname.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        
+                            <tr id="Person.identifier"
+                                typeof="rdfs:Property"
+                                resource="http://www.w3.org/ns/adms#identifier"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://www.w3.org/ns/adms#identifier"
+                                           data-toggle="tooltip"
+                                           data-content="http://www.w3.org/ns/adms#identifier"
+                                           data-placement="right">
+                                        identifier</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#Identifier" data-placement="right">Identifier</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The unambiguous structured reference to the Person.
                                 </td>
                                 <td property="skos:scopeNote">
                                     
@@ -1954,6 +2701,22 @@ In some cases, the Output of one service will be Evidence for another service. S
 		   </a>
 		</td><td>
                 
+                    <div id="Date">
+                        <a href="http://www.w3.org/2001/XMLSchema#date"
+                           data-toggle="tooltip"
+                           data-content="http://www.w3.org/2001/XMLSchema#date"
+                           data-placement="right">Date</a>
+                    </div>
+                
+		</td><td>
+                    Date represents top-open intervals of exactly one day in length on the timelines of dateTime, beginning on the beginning moment of each day, up to but not including the beginning moment of the next day). For non-timezoned values, the top-open intervals disjointly cover the non-timezoned timeline, one per day. For timezoned values, the intervals begin at every minute and therefore overlap.
+		</td></tr>
+		<tr><td>
+                   <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions"}}>
+                     <img src="html/callout.png" loading="lazy" alt="(create issue)" width="50" height="50"/>
+		   </a>
+		</td><td>
+                
                     <div id="DateTime">
                         <a href="http://www.w3.org/2001/XMLSchema#dateTime"
                            data-toggle="tooltip"
@@ -1963,6 +2726,22 @@ In some cases, the Output of one service will be Evidence for another service. S
                 
 		</td><td>
                     dateTime values may be viewed as objects with integer-valued year, month, day, hour and minute properties, a decimal-valued second property, and a boolean timezoned property.
+		</td></tr>
+		<tr><td>
+                   <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions"}}>
+                     <img src="html/callout.png" loading="lazy" alt="(create issue)" width="50" height="50"/>
+		   </a>
+		</td><td>
+                
+                    <div id="Literal">
+                        <a href="http://www.w3.org/2000/01/rdf-schema#Literal"
+                           data-toggle="tooltip"
+                           data-content="http://www.w3.org/2000/01/rdf-schema#Literal"
+                           data-placement="right">Literal</a>
+                    </div>
+                
+		</td><td>
+                    The class of literal values, eg. textual strings and integers.
 		</td></tr>
 		<tr><td>
                    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions"}}>
@@ -2394,6 +3173,18 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 					
 						
 					
+						
+					
+						
+					
+						
+					
+					
+						
+					
+						
+					
+						
 					
 						
 					
@@ -2443,6 +3234,26 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
 								<td></td>
+								<td><a href="#Check.hasdeficiency">has deficiency </a></td>
+								<td><div class="shorten">http://data.europa.eu/p4s/hasDeficiency</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Check">Check</a></td>
+								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
+								<td></td>
+								<td><a href="#Check.inspector">inspector </a></td>
+								<td><div class="shorten">http://data.europa.eu/p4s/inspector</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Check">Check</a></td>
+								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
+								<td></td>
 								<td><a href="#Check.odometerreadingatthetimeofthecheck">odometer reading at the time of the check </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/odometerReading</div></td>
 							</tr>
@@ -2465,6 +3276,51 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 								<td></td>
 								<td><a href="#Check.publisher">publisher </a></td>
 								<td><div class="shorten">http://purl.org/dc/terms/publisher</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Check">Check</a></td>
+								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
+								<td></td>
+								<td><a href="#Check.resultofroadworthinesstest">result of roadworthiness test </a></td>
+								<td><div class="shorten">http://data.europa.eu/p4s/resultRoadworthinessTest</div></td>
+							</tr>
+						
+					
+				
+			</tr>
+		
+				
+					
+						
+					
+						
+					
+					
+						
+					
+						
+					
+					
+						
+							<tr>
+								<td><a href="#Deficiency">Deficiency</a></td>
+								<td><div class="shorten">http://data.europa.eu/p4s/Deficiency</div></td>
+								<td></td>
+								<td><a href="#Deficiency.description">description </a></td>
+								<td><div class="shorten">http://purl.org/dc/terms/description</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Deficiency">Deficiency</a></td>
+								<td><div class="shorten">http://data.europa.eu/p4s/Deficiency</div></td>
+								<td></td>
+								<td><a href="#Deficiency.levelofseverity">level of severity </a></td>
+								<td><div class="shorten">http://data.europa.eu/p4s/levelOfSeverity</div></td>
 							</tr>
 						
 					
@@ -2521,6 +3377,55 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 					
 						
 					
+						
+					
+						
+					
+					
+						
+					
+						
+					
+						
+					
+					
+						
+							<tr>
+								<td><a href="#Identifier">Identifier</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/adms#Identifier</div></td>
+								<td>Optional</td>
+								<td><a href="#Identifier.dateissued">date issued </a></td>
+								<td><div class="shorten">http://purl.org/dc/terms/issued</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Identifier">Identifier</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/adms#Identifier</div></td>
+								<td>Optional</td>
+								<td><a href="#Identifier.notation">notation </a></td>
+								<td><div class="shorten">http://www.w3.org/2004/02/skos/core#notation</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Identifier">Identifier</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/adms#Identifier</div></td>
+								<td>Optional</td>
+								<td><a href="#Identifier.schemaagency">schema agency </a></td>
+								<td><div class="shorten">http://www.w3.org/ns/adms#schemaAgency</div></td>
+							</tr>
+						
+					
+				
+			</tr>
+		
+				
+					
+						
+					
 					
 						
 					
@@ -2553,6 +3458,55 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 								<td></td>
 								<td><a href="#OOTSEvidence.hasattributeset">has attribute set </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/hasAttributeSet</div></td>
+							</tr>
+						
+					
+				
+			</tr>
+		
+				
+					
+						
+					
+						
+					
+						
+					
+					
+						
+					
+						
+					
+						
+					
+					
+						
+							<tr>
+								<td><a href="#Person">Person</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
+								<td></td>
+								<td><a href="#Person.familyname">family name </a></td>
+								<td><div class="shorten">http://xmlns.com/foaf/0.1/familyName</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Person">Person</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
+								<td></td>
+								<td><a href="#Person.givenname">given name </a></td>
+								<td><div class="shorten">http://xmlns.com/foaf/0.1/givenName</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Person">Person</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
+								<td></td>
+								<td><a href="#Person.identifier">identifier </a></td>
+								<td><div class="shorten">http://www.w3.org/ns/adms#identifier</div></td>
 							</tr>
 						
 					
