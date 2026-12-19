@@ -240,10 +240,12 @@ This specification uses the following prefixes to shorten the URIs for readabili
 	<table id="table-namespaces" class="simple">
 		<thead><tr><th>Prefix</th><th>Namespace IRI</th></tr></thead>
 		<tbody> 
+			<tr><td><code>adms</code></td><td><code>http://www.w3.org/ns/adms#</code></td></tr>
 			<tr><td><code>auto-vc</code></td><td><code>https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/</code></td></tr>
 			<tr><td><code>cv</code></td><td><code>http://data.europa.eu/m8g/</code></td></tr>           
 			<tr><td><code>dct</code></td><td><code>http://purl.org/dc/terms/</code></td></tr>
 			<tr><td><code>legal</code></td><td><code>http://www.w3.org/ns/legal#</code></td></tr>
+			<tr><td><code>person</code></td><td><code>http://www.w3.org/ns/person#</code></td></tr>
 			<tr><td><code>rdf</code></td><td><code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code></td></tr>
 			<tr><td><code>rdfs</code></td><td><code>http://www.w3.org/2000/01/rdf-schema#</code></td></tr>
 			<tr><td><code>sdg</code></td><td><code>http://data.europa.eu/p4s/</code></td></tr>
@@ -289,7 +291,7 @@ This specification uses the following prefixes to shorten the URIs for readabili
                         <p>
                             And supported by these datatypes:
                             <br />
-                            | <a href="#Code">Code</a> | <a href="#datatype">data type</a> | <a href="#Date">Date</a> | <a href="#DateTime">Date Time</a> | <a href="#Literal">Literal</a> | <a href="#nonNegativeInteger">non Negative Integer</a> | <a href="#String">String</a> | <a href="#Text">Text</a> |
+                            | <a href="#Code">Code</a> | <a href="#datatype">data type</a> | <a href="#Date">Date</a> | <a href="#DateTime">Date Time</a> | <a href="#GenericDate">Generic Date</a> | <a href="#Literal">Literal</a> | <a href="#nonNegativeInteger">non Negative Integer</a> | <a href="#String">String</a> | <a href="#Text">Text</a> |
                         </p>
                 
     </div>
@@ -2113,7 +2115,8 @@ In some cases, the Output of one service will be Evidence for another service. S
                     </dt>
                     
                         <dd>
-                            For this entity the following properties are defined: <a href="#Person.familyname">family name</a>
+                            For this entity the following properties are defined: <a href="#Person.dateofbirth">date of birth</a>
+                            , <a href="#Person.familyname">family name</a>
                             , <a href="#Person.givenname">given name</a>
                             , <a href="#Person.identifier">identifier</a>
                             .
@@ -2154,6 +2157,54 @@ In some cases, the Output of one service will be Evidence for another service. S
                         </tr>
                     </thead>
                     <tbody class="supertype">
+                        
+                            <tr id="Person.dateofbirth"
+                                typeof="rdfs:Property"
+                                resource="http://data.europa.eu/m8g/birthDate"
+                                class="class mandatory">
+                                <td>
+				    <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions" target="_blank" rel="noopener noreferrer" >
+					    <!--                                        <i class="icon">[o]</i> -->
+                                        <img src="html/callout.png" loading="lazy" alt="[o]" width="100" height="100"/>
+                                    </a>
+                                </td>
+                                <td>
+                                        <a href="http://data.europa.eu/m8g/birthDate"
+                                           data-toggle="tooltip"
+                                           data-content="http://data.europa.eu/m8g/birthDate"
+                                           data-placement="right">
+                                        date of birth</a>
+                                </td>
+                                <td>
+                                    
+                                        
+                                            <a href="#GenericDate" data-placement="right">Generic Date</a>
+                                        
+                                    
+                                </td>
+                                <td>
+                                    0..1
+                                </td>
+                                <td property="rdfs:comment">
+                                    The point in time on which the Person was born.
+                                </td>
+                                <td property="skos:scopeNote">
+                                    The date of birth could be expressed as date, gYearMonth or gYear, example:
+<ul>
+<li>1980-09-16^^xs:date</li>
+<li>1980-09^^xs:gYearMonth</li>
+<li>1980^^xs:gYear</li>
+</ul>
+                                </td>
+				<!--
+                                <td>
+                                    
+                                </td>
+				-->
+                                <td>
+                                    
+                                </td>
+                            </tr>
                         
                             <tr id="Person.familyname"
                                 typeof="rdfs:Property"
@@ -2733,6 +2784,22 @@ In some cases, the Output of one service will be Evidence for another service. S
 		   </a>
 		</td><td>
                 
+                    <div id="GenericDate">
+                        <a href="http://data.europa.eu/m8g/GenericDate"
+                           data-toggle="tooltip"
+                           data-content="http://data.europa.eu/m8g/GenericDate"
+                           data-placement="right">Generic Date</a>
+                    </div>
+                
+		</td><td>
+                    The date data type is the union of xs:date, xs:gYearMonth and xs:gYear
+		</td></tr>
+		<tr><td>
+                   <a href="https://ec.europa.eu/digital-building-blocks/wikis/spaces/SDGOO/pages/693211584/Discussion+items+feedback+and+decisions"}}>
+                     <img src="html/callout.png" loading="lazy" alt="(create issue)" width="50" height="50"/>
+		   </a>
+		</td><td>
+                
                     <div id="Literal">
                         <a href="http://www.w3.org/2000/01/rdf-schema#Literal"
                            data-toggle="tooltip"
@@ -3203,7 +3270,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.dateofexpiryroadworthinesstest">date of expiry roadworthiness test </a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/validThrough</div></td>
 							</tr>
@@ -3213,7 +3280,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.dateofroadworthinesstest">date of roadworthiness test </a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/validFrom</div></td>
 							</tr>
@@ -3223,7 +3290,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.hasattributeset">has attribute set </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/hasAttributeSet</div></td>
 							</tr>
@@ -3233,7 +3300,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.hasdeficiency">has deficiency </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/hasDeficiency</div></td>
 							</tr>
@@ -3243,7 +3310,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.inspector">inspector </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/inspector</div></td>
 							</tr>
@@ -3253,7 +3320,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.odometerreadingatthetimeofthecheck">odometer reading at the time of the check </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/odometerReading</div></td>
 							</tr>
@@ -3263,7 +3330,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.placeofroadworthinesstest">place of roadworthiness test </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/placeRoadworthinessTest</div></td>
 							</tr>
@@ -3273,7 +3340,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.publisher">publisher </a></td>
 								<td><div class="shorten">http://purl.org/dc/terms/publisher</div></td>
 							</tr>
@@ -3283,7 +3350,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Check">Check</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/Check</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Check.resultofroadworthinesstest">result of roadworthiness test </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/resultRoadworthinessTest</div></td>
 							</tr>
@@ -3308,7 +3375,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Deficiency">Deficiency</a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/Deficiency</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Deficiency.description">description </a></td>
 								<td><div class="shorten">http://purl.org/dc/terms/description</div></td>
 							</tr>
@@ -3318,7 +3385,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Deficiency">Deficiency</a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/Deficiency</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Deficiency.levelofseverity">level of severity </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/levelOfSeverity</div></td>
 							</tr>
@@ -3434,7 +3501,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#LegalEntity">Legal Entity</a></td>
 								<td><div class="shorten">http://www.w3.org/ns/legal#LegalEntity</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#LegalEntity.legalname">legal name </a></td>
 								<td><div class="shorten">http://www.w3.org/ns/legal#legalName</div></td>
 							</tr>
@@ -3455,7 +3522,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#OOTSEvidence">OOTS Evidence</a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/OOTSEvidence</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#OOTSEvidence.hasattributeset">has attribute set </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/hasAttributeSet</div></td>
 							</tr>
@@ -3472,6 +3539,10 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 					
 						
 					
+						
+					
+					
+						
 					
 						
 					
@@ -3484,7 +3555,17 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Person">Person</a></td>
 								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
-								<td></td>
+								<td>Optional</td>
+								<td><a href="#Person.dateofbirth">date of birth </a></td>
+								<td><div class="shorten">http://data.europa.eu/m8g/birthDate</div></td>
+							</tr>
+						
+					
+						
+							<tr>
+								<td><a href="#Person">Person</a></td>
+								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
+								<td>Optional</td>
 								<td><a href="#Person.familyname">family name </a></td>
 								<td><div class="shorten">http://xmlns.com/foaf/0.1/familyName</div></td>
 							</tr>
@@ -3494,7 +3575,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Person">Person</a></td>
 								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Person.givenname">given name </a></td>
 								<td><div class="shorten">http://xmlns.com/foaf/0.1/givenName</div></td>
 							</tr>
@@ -3504,7 +3585,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#Person">Person</a></td>
 								<td><div class="shorten">http://www.w3.org/ns/person#Person</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#Person.identifier">identifier </a></td>
 								<td><div class="shorten">http://www.w3.org/ns/adms#identifier</div></td>
 							</tr>
@@ -3545,7 +3626,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#RoadVehicle">Road Vehicle</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/RoadVehicle</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#RoadVehicle.countrysymboloftheStateofregistration">country symbol of the State of registration </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/countrySymbolStateRegistration</div></td>
 							</tr>
@@ -3555,7 +3636,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#RoadVehicle">Road Vehicle</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/RoadVehicle</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#RoadVehicle.hasattributeset">has attribute set </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/hasAttributeSet</div></td>
 							</tr>
@@ -3565,7 +3646,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#RoadVehicle">Road Vehicle</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/RoadVehicle</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#RoadVehicle.hascheck">has check </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/hasCheck</div></td>
 							</tr>
@@ -3575,7 +3656,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#RoadVehicle">Road Vehicle</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/RoadVehicle</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#RoadVehicle.registrationplatenumber">registration plate number </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/registrationPlateNumber</div></td>
 							</tr>
@@ -3585,7 +3666,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#RoadVehicle">Road Vehicle</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/RoadVehicle</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#RoadVehicle.vehiclecategory">vehicle category </a></td>
 								<td><div class="shorten">http://data.europa.eu/p4s/vehicleCategory</div></td>
 							</tr>
@@ -3595,7 +3676,7 @@ The properties are indicated as <i>mandatory, recommended, optional</i> and <i>d
 							<tr>
 								<td><a href="#RoadVehicle">Road Vehicle</a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/RoadVehicle</div></td>
-								<td></td>
+								<td>Optional</td>
 								<td><a href="#RoadVehicle.vehicleidentificationnumber">vehicle identification number </a></td>
 								<td><div class="shorten">https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/vehicleIdentificationNumber</div></td>
 							</tr>
