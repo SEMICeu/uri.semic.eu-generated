@@ -17,8 +17,8 @@
     },
     "status": "https://www.w3.org/2021/Process-20211102/#RecsWD",
     "statuslabel": "Onbekend",
-    "repositoryurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/tree/758872af022ab68b547d9f6422b0dabe78ff8908",
-    "changelogurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/blob/758872af022ab68b547d9f6422b0dabe78ff8908/CHANGELOG",
+    "repositoryurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/tree/11fedca0f5b14355fd656d4860d446ded42e38db",
+    "changelogurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/blob/11fedca0f5b14355fd656d4860d446ded42e38db/CHANGELOG",
     "feedbackurl": "https://github.com/SEMICeu/StatDCAT-AP/issues",
     "standaardregisterurl": "CHANGELOG",
     "usesVocs": [],
@@ -162,7 +162,7 @@
             "uri": "http://www.w3.org/ns/dcat#version",
             "ap-label-en": "version",
             "ap-definition-en": "The version of a Dataflow.",
-            "property-usage-scope": "mandatory"
+            "property-usage-scope": "optional"
           }
         },
         {
@@ -206,48 +206,6 @@
             "DCAT-AP": "https://semiceu.github.io/DCAT-AP/releases/3.0.1/#Catalogue.dataset",
             "ap-definition-en": "A Dataset conformant to the Dataflow.",
             "property-usage-scope": "recommended"
-          }
-        },
-        {
-          "uri": "http://purl.org/dc/terms/valid",
-          "name": "validity",
-          "sort": "validity",
-          "label": {
-            "en": "validity"
-          },
-          "description": {
-            "en": "Range of validity of a Dataflow."
-          },
-          "usage": {},
-          "domain": [
-            {
-              "EA-Name": "statdcatap:Dataflow",
-              "uri": "http://data.europa.eu/s1n/Dataflow"
-            }
-          ],
-          "range": [
-            {
-              "range_label": "dct:PeriodOfTime",
-              "range_uri": "http://purl.org/dc/terms/PeriodOfTime"
-            }
-          ],
-          "scopedrange": [
-            {
-              "range_uri": "#Period of Time",
-              "range_puri": "http://purl.org/dc/terms/PeriodOfTime",
-              "range_label": {
-                "en": "Period of Time"
-              }
-            }
-          ],
-          "cardinality": "0..1",
-          "codelist_uri": "",
-          "rawTags": {
-            "ap-definition-en": "Range of validity of a Dataflow.",
-            "ap-label-en": "validity",
-            "uri": "http://purl.org/dc/terms/valid",
-            "reuse": "profile",
-            "property-usage-scope": "optional"
           }
         },
         {
@@ -417,7 +375,7 @@
             "uri": "http://purl.org/dc/terms/identifier",
             "ap-label-en": "identifier",
             "ap-definition-en": "The identifier of the Dataflow",
-            "property-usage-scope": "mandatory"
+            "property-usage-scope": "optional"
           }
         },
         {
@@ -503,6 +461,48 @@
             "ap-label-en": "data structure definition",
             "ap-definition-en": "Data structure definition (DSD) that defines the structure of the data flowing through the Dataflow.",
             "property-usage-scope": "mandatory"
+          }
+        },
+        {
+          "uri": "http://data.europa.eu/s1n/validityPeriod",
+          "name": "validityPeriod",
+          "sort": "validity period",
+          "label": {
+            "en": "validity period"
+          },
+          "description": {
+            "en": "Range of validity of a Dataflow."
+          },
+          "usage": {},
+          "domain": [
+            {
+              "EA-Name": "statdcatap:Dataflow",
+              "uri": "http://data.europa.eu/s1n/Dataflow"
+            }
+          ],
+          "range": [
+            {
+              "range_label": "dct:PeriodOfTime",
+              "range_uri": "http://purl.org/dc/terms/PeriodOfTime"
+            }
+          ],
+          "scopedrange": [
+            {
+              "range_uri": "#Period of Time",
+              "range_puri": "http://purl.org/dc/terms/PeriodOfTime",
+              "range_label": {
+                "en": "Period of Time"
+              }
+            }
+          ],
+          "cardinality": "0..1",
+          "codelist_uri": "",
+          "rawTags": {
+            "ap-definition-en": "Range of validity of a Dataflow.",
+            "ap-label-en": "validity period",
+            "uri": "http://data.europa.eu/s1n/validityPeriod",
+            "reuse": "profile",
+            "property-usage-scope": "optional"
           }
         }
       ]
@@ -7051,6 +7051,51 @@
           }
         },
         {
+          "uri": "http://purl.org/dc/terms/type",
+          "name": "type",
+          "sort": "type",
+          "label": {
+            "en": "type"
+          },
+          "description": {
+            "en": "Type of the Distribution."
+          },
+          "usage": {
+            "en": "This property links to a type of the Distribution, e.g. that it is a visualisation"
+          },
+          "domain": [
+            {
+              "EA-Name": "dcat:Distribution",
+              "uri": "http://www.w3.org/ns/dcat#Distribution"
+            }
+          ],
+          "range": [
+            {
+              "range_label": "rdfs:Resource",
+              "range_uri": "http://www.w3.org/2000/01/rdf-schema#Resource"
+            }
+          ],
+          "scopedrange": [
+            {
+              "range_uri": "#Resource",
+              "range_puri": "http://www.w3.org/2000/01/rdf-schema#Resource",
+              "range_label": {
+                "en": "Resource"
+              }
+            }
+          ],
+          "cardinality": "0..1",
+          "codelist_uri": "",
+          "rawTags": {
+            "ap-usageNote-en": "This property links to a type of the Distribution, e.g. that it is a visualisation",
+            "ap-label-en": "type",
+            "uri": "http://purl.org/dc/terms/type",
+            "reuse": "profile",
+            "property-usage-scope": "optional",
+            "ap-definition-en": "Type of the Distribution."
+          }
+        },
+        {
           "uri": "http://purl.org/dc/terms/title",
           "name": "title",
           "sort": "title",
@@ -7095,51 +7140,6 @@
             "DCAT": "https://www.w3.org/TR/vocab-dcat-3/#Property:distribution_title",
             "reuse": "asis",
             "DCAT-AP": "https://semiceu.github.io/DCAT-AP/releases/3.0.1/#Distribution.title"
-          }
-        },
-        {
-          "uri": "http://purl.org/dc/terms/rights",
-          "name": "type",
-          "sort": "type",
-          "label": {
-            "en": "type"
-          },
-          "description": {
-            "en": "Type of the Distribution."
-          },
-          "usage": {
-            "en": "This property links to a type of the Distribution, e.g. that it is a visualisation"
-          },
-          "domain": [
-            {
-              "EA-Name": "dcat:Distribution",
-              "uri": "http://www.w3.org/ns/dcat#Distribution"
-            }
-          ],
-          "range": [
-            {
-              "range_label": "rdfs:Resource",
-              "range_uri": "http://www.w3.org/2000/01/rdf-schema#Resource"
-            }
-          ],
-          "scopedrange": [
-            {
-              "range_uri": "#Resource",
-              "range_puri": "http://www.w3.org/2000/01/rdf-schema#Resource",
-              "range_label": {
-                "en": "Resource"
-              }
-            }
-          ],
-          "cardinality": "0..1",
-          "codelist_uri": "",
-          "rawTags": {
-            "ap-usageNote-en": "This property links to a type of the Distribution, e.g. that it is a visualisation",
-            "ap-label-en": "type",
-            "uri": "http://purl.org/dc/terms/rights",
-            "reuse": "profile",
-            "property-usage-scope": "optional",
-            "ap-definition-en": "Type of the Distribution."
           }
         },
         {
