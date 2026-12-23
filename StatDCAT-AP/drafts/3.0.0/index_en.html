@@ -13092,9 +13092,9 @@ The tables below show the usage of the codelists with the expected qualification
 <table id="table-cv-may" class="simple">
 	<thead><tr><th>Property URI</th><th>Used for Class</th><th>Vocabulary name</th><th>Usage note</th></tr></thead>
 	<tbody>
-		<tr><td>dct:publisher</td><td><a href="#Catalogue">Catalogue</a>, <a href="#Dataset">Dataset</a>, <a href="#DatasetSeries">Dataset Series</a>, <a href="#DataService">Data Service</a></td><td><a href="http://publications.europa.eu/resource/authority/corporate-body">EU Vocabularies Corporate bodies Named Authority List</a></td><td>The Corporate bodies NAL must be used for European institutions and a small set of international organisations. In case of other types of organisations, national, regional or local vocabularies should be used.</td></tr>
-		<tr><td>dct:spatial</td><td><a href="#Catalogue">Catalogue</a>, <a href="#Dataset">Dataset</a>, <a href="#DatasetSeries">Dataset Series</a></td><td><a href="http://publications.europa.eu/resource/authority/continent/">EU Vocabularies Continents Named Authority List</a>, <a href="http://publications.europa.eu/resource/authority/country">EU Vocabularies Countries Named Authority List</a>, <a href="http://publications.europa.eu/resource/authority/place/">EU Vocabularies Places Named Authority List</a>, <a href="http://sws.geonames.org/">Geonames</a></td><td> The EU Vocabularies Name Authority Lists must be used for continents, countries and places that are in those lists; if a particular location is not in one of the mentioned Named Authority Lists, Geonames URIs must be used.</td></tr>
-		<tr><td>dct:type</td><td><a href="#Dataset">Dataset</a></td><td><a href="http://publications.europa.eu/resource/authority/dataset-type">Dataset-type authority table</a></td><td>This list of terms provide types of datasets. Its main scope is to support dataset categorisation of the EU Open Data Portal.</td></tr>
+		<tr><td>dct:publisher</td><td><a href="#Catalogue">Catalogue</a>, <a href="#Dataset">Dataset</a>, <a href="#DatasetSeries">Dataset Series</a>, <a href="#DataService">Data Service</a></td><td><a href="http://publications.europa.eu/resource/authority/corporate-body">EU Vocabularies Corporate bodies Named Authority List</a></td><td>The suggested approach is as follows. Use for European institutions and a small set of international organisations the Corporate bodies NAL for European institutions. In case of other types of organisations, national, regional or local vocabularies should be used.</td></tr>
+		<tr><td>dct:spatial</td><td><a href="#Catalogue">Catalogue</a>, <a href="#Dataset">Dataset</a>, <a href="#DatasetSeries">Dataset Series</a></td><td><a href="http://publications.europa.eu/resource/authority/continent/">EU Vocabularies Continents Named Authority List</a>, <a href="http://publications.europa.eu/resource/authority/country">EU Vocabularies Countries Named Authority List</a>, <a href="http://publications.europa.eu/resource/authority/place/">EU Vocabularies Places Named Authority List</a>, <a href="http://sws.geonames.org/">Geonames</a></td><td>The suggested approach is as follows. Use the EU Vocabularies Name Authority Lists for continents, countries and places when the location is present in those lists; if a particular location is not present in one of the mentioned Named Authority Lists, use Geonames URIs.</td></tr>
+		<tr><td>dct:type</td><td><a href="#Dataset">Dataset</a></td><td><a href="http://publications.europa.eu/resource/authority/dataset-type">Dataset-type authority table</a></td><td>This list of terms provide types of datasets. Its main scope is to support dataset categorisation of the European Data Portal.</td></tr>
 	</tbody>
 </table>
 
@@ -13283,6 +13283,7 @@ How multilingual information is handled in systems, for example in indexing and 
 
                 <p>
                     Eurostat's <a href="https://ec.europa.eu/eurostat/data/database?node_code=lfsi_emp_a">Employment and activity - LFS adjusted series - annual data</a> (<code>lfsi_emp_a</code>) is described as a <code>dcat:DatasetSeries</code>, grouping its individual annual dataset releases as members via <code>dcat:seriesMember</code>.
+                    Each member links back to the series via <code>dcat:inSeries</code>.
                     All members share the same institutional mandate, legal basis, and harmonised methodology, which justifies their grouping into a single series.
                 </p>
 
@@ -13304,6 +13305,18 @@ How multilingual information is handled in systems, for example in indexing and 
                     &lt;http://data.europa.eu/88u/dataset/5yljwbs2esj48pxuutow&gt; ,
                     &lt;http://data.europa.eu/88u/dataset/jaziwgz3wgoopsvtcod7qg&gt; ;
     dct:relation &lt;https://www.data.gouv.fr/datasets/activite-emploi-et-chomage-enquete-emploi-en-continu&gt; .
+
+&lt;http://data.europa.eu/88u/dataset/ynsrmoharmcpoxxwdhvvea&gt;
+    a dcat:Dataset ;
+    dcat:inSeries &lt;http://data.europa.eu/88u/datasetseries/lfsi_emp_a&gt; .
+
+&lt;http://data.europa.eu/88u/dataset/5yljwbs2esj48pxuutow&gt;
+    a dcat:Dataset ;
+    dcat:inSeries &lt;http://data.europa.eu/88u/datasetseries/lfsi_emp_a&gt; .
+
+&lt;http://data.europa.eu/88u/dataset/jaziwgz3wgoopsvtcod7qg&gt;
+    a dcat:Dataset ;
+    dcat:inSeries &lt;http://data.europa.eu/88u/datasetseries/lfsi_emp_a&gt; .
 </pre>
             </section>
         </section>
