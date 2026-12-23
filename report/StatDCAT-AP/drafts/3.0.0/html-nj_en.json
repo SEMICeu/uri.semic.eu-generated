@@ -17,8 +17,8 @@
     },
     "status": "https://www.w3.org/2021/Process-20211102/#RecsWD",
     "statuslabel": "Onbekend",
-    "repositoryurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/tree/f79f4b5cfe7e8b670ec6191ad89696d10400eb8e",
-    "changelogurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/blob/f79f4b5cfe7e8b670ec6191ad89696d10400eb8e/CHANGELOG",
+    "repositoryurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/tree/44ec8de3461b8e2d44a63626ce8b41eafcc7e29f",
+    "changelogurl": "git@semicthema-DCAT-AP:SEMICeu/Semicthema-DCAT-AP.git/blob/44ec8de3461b8e2d44a63626ce8b41eafcc7e29f/CHANGELOG",
     "feedbackurl": "https://github.com/SEMICeu/StatDCAT-AP/issues",
     "standaardregisterurl": "CHANGELOG",
     "usesVocs": [],
@@ -2548,10 +2548,10 @@
             "en": "primary topic"
           },
           "description": {
-            "en": "A link to the Dataset, Data service or Catalog described in the record."
+            "en": "The Catalogued Resource described by the Catalogue Record."
           },
           "usage": {
-            "en": "A catalogue record will refer to one entity in a catalogue. This can be either a Dataset or a Data Service. To ensure an unambigous reading of the cardinality the range is set to Catalogued Resource. However it is not the intent with this range to require the explicit use of the class Catalogued Record. As abstract class, an subclass should be used."
+            "en": "A Catalogue Record describes exactly one Catalogued Resource. The resource should be described using an appropriate concrete subclass of Catalogued Resource, such as Dataset, Dataset Series, Data Service, Catalogue or Dataflow."
           },
           "domain": [
             {
@@ -2579,12 +2579,12 @@
           "rawTags": {
             "ap-label-en": "primary topic",
             "uri": "http://xmlns.com/foaf/0.1/primaryTopic",
-            "ap-definition-en": "A link to the Dataset, Data service or Catalog described in the record.",
+            "ap-definition-en": "The Catalogued Resource described by the Catalogue Record.",
             "property-usage-scope": "mandatory",
             "DCAT": "https://www.w3.org/TR/vocab-dcat-3/#Property:record_primary_topic",
-            "ap-usageNote-en": "A catalogue record will refer to one entity in a catalogue. This can be either a Dataset or a Data Service. To ensure an unambigous reading of the cardinality the range is set to Catalogued Resource. However it is not the intent with this range to require the explicit use of the class Catalogued Record. As abstract class, an subclass should be used.",
+            "ap-usageNote-en": "A Catalogue Record describes exactly one Catalogued Resource. The resource should be described using an appropriate concrete subclass of Catalogued Resource, such as Dataset, Dataset Series, Data Service, Catalogue or Dataflow.",
             "usageNote-en": "The foaf:primaryTopic property is functional: for any document it applies to, it can have at most one value. This is useful, as it allows for data merging. In many cases it may be difficult for third parties to determine the primary topic of a document, but in a useful number of cases (eg. descriptions of movies, restaurants, politicians, ...) it should be reasonably obvious. Documents are very often the most authoritative source of information about their own primary topics, although this cannot be guaranteed since documents cannot be assumed to be accurate, honest etc.\r\n\r\nNote that there is no inverse of foaf:primaryTopic. We could have created a more general super-property of foaf:homepage to serve this purpose, but there is little obvious value in doing so.",
-            "reuse": "asis",
+            "reuse": "extended",
             "DCAT-AP": "https://semiceu.github.io/DCAT-AP/releases/3.0.1/#CatalogueRecord.primarytopic"
           }
         },
@@ -3885,16 +3885,16 @@
           ],
           "range": [
             {
-              "range_label": "oa:Annotation",
-              "range_uri": "http://www.w3.org/ns/oa#Annotation"
+              "range_label": "dqv:QualityAnnotation",
+              "range_uri": "http://www.w3.org/ns/dqv#QualityAnnotation"
             }
           ],
           "scopedrange": [
             {
-              "range_uri": "#Annotation",
-              "range_puri": "http://www.w3.org/ns/oa#Annotation",
+              "range_uri": "#Quality Annotation",
+              "range_puri": "http://www.w3.org/ns/dqv#QualityAnnotation",
               "range_label": {
-                "en": "Annotation"
+                "en": "Quality Annotation"
               }
             }
           ],
@@ -7753,6 +7753,28 @@
       "properties": []
     },
     {
+      "uri": "http://www.w3.org/ns/dqv#QualityAnnotation",
+      "name": "QualityAnnotation",
+      "label": {
+        "en": "Quality Annotation"
+      },
+      "sort": "Quality Annotation",
+      "description": {
+        "en": "Represents quality annotations, including ratings, quality certificates or feedback that can be associated to datasets or distributions."
+      },
+      "usage": {},
+      "parents": [],
+      "rawTags": {
+        "uri": "http://www.w3.org/ns/dqv#QualityAnnotation",
+        "reuse": "asis",
+        "DCAT-AP": "https://www.w3.org/TR/vocab-dqv/#dqv:QualityAnnotation",
+        "class-usage-scope": "supportive",
+        "ap-label-en": "Quality Annotation",
+        "ap-definition-en": "Represents quality annotations, including ratings, quality certificates or feedback that can be associated to datasets or distributions."
+      },
+      "properties": []
+    },
+    {
       "uri": "http://www.w3.org/ns/locn#Geometry",
       "name": "Geometry",
       "label": {
@@ -7771,28 +7793,6 @@
         "class-usage-scope": "supportive",
         "DCAT-AP": "https://semiceu.github.io/DCAT-AP/releases/3.0.1/#Geometry",
         "reuse": "asis"
-      },
-      "properties": []
-    },
-    {
-      "uri": "http://www.w3.org/ns/oa#Annotation",
-      "name": "Annotation",
-      "label": {
-        "en": "Annotation"
-      },
-      "sort": "Annotation",
-      "description": {
-        "en": "The class for Web Annotations."
-      },
-      "usage": {},
-      "parents": [],
-      "rawTags": {
-        "uri": "http://www.w3.org/ns/oa#Annotation",
-        "reuse": "asis",
-        "DCAT-AP": "https://www.w3.org/TR/annotation-vocab/#annotation",
-        "class-usage-scope": "main",
-        "ap-label-en": "Annotation",
-        "ap-definition-en": "The class for Web Annotations."
       },
       "properties": []
     },

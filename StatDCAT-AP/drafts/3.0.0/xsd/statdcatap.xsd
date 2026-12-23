@@ -41,8 +41,8 @@
   <xs:element name="Relationship" type="RelationshipType"/>
   <xs:element name="CataloguedResource" type="CataloguedResourceType"/>
   <xs:element name="Role" type="RoleType"/>
+  <xs:element name="QualityAnnotation" type="QualityAnnotationType"/>
   <xs:element name="Geometry" type="GeometryType"/>
-  <xs:element name="Annotation" type="AnnotationType"/>
   <xs:element name="Policy" type="PolicyType"/>
   <xs:element name="Activity" type="ActivityType"/>
   <xs:element name="Attribution" type="AttributionType"/>
@@ -599,7 +599,7 @@
       </xs:element>
       <xs:element name="primaryTopic" ref="CataloguedResourceType" maxOccurs="1" minOccurs="1">
         <xs:annotation>
-          <xs:documentation xml:lang="en">A link to the Dataset, Data service or Catalog described in the record.</xs:documentation>
+          <xs:documentation xml:lang="en">The Catalogued Resource described by the Catalogue Record.</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
@@ -875,7 +875,7 @@
           <xs:documentation xml:lang="en">A type of the Dataset.</xs:documentation>
         </xs:annotation>
       </xs:element>
-      <xs:element name="qualityAnnotation" ref="AnnotationType" maxOccurs="unbounded" minOccurs="0">
+      <xs:element name="qualityAnnotation" ref="QualityAnnotationType" maxOccurs="unbounded" minOccurs="0">
         <xs:annotation>
           <xs:documentation xml:lang="en">A statement related to quality of the Dataset, including rating, quality certificate, feedback that can be associated to the Dataset.</xs:documentation>
         </xs:annotation>
@@ -1185,19 +1185,19 @@
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
+  <xs:complexType name="QualityAnnotationType">
+    <xs:sequence/>
+    <xs:attribute name="QualityAnnotationRef" type="xs:IDREF">
+      <xs:annotation>
+        <xs:documentation xml:lang="en">Reference to QualityAnnotation ID</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
   <xs:complexType name="GeometryType">
     <xs:sequence/>
     <xs:attribute name="GeometryRef" type="xs:IDREF">
       <xs:annotation>
         <xs:documentation xml:lang="en">Reference to Geometry ID</xs:documentation>
-      </xs:annotation>
-    </xs:attribute>
-  </xs:complexType>
-  <xs:complexType name="AnnotationType">
-    <xs:sequence/>
-    <xs:attribute name="AnnotationRef" type="xs:IDREF">
-      <xs:annotation>
-        <xs:documentation xml:lang="en">Reference to Annotation ID</xs:documentation>
       </xs:annotation>
     </xs:attribute>
   </xs:complexType>
